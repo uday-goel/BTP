@@ -1,0 +1,26 @@
+2026-11-30 13:24:34 Generating 10 synthetic validation series (seeds 9001..9010)...
+2026-11-30 13:24:34 Synthetic series ready: mean contamination = 6.15%
+2026-11-30 13:24:35 Prepared windows (all_features, W=12, stride=2): train=(21590, 12, 12), val=(7195, 12, 12)
+2026-11-30 13:24:36 Prepared windows (all_features, W=30, stride=6): train=(7192, 30, 12), val=(2396, 30, 12)
+2026-11-30 13:24:36 Prepared windows (all_features, W=60, stride=12): train=(3592, 60, 12), val=(1196, 60, 12)
+2026-11-30 13:24:37 Prepared windows (dedup_volt_all, W=12, stride=2): train=(21590, 12, 10), val=(7195, 12, 10)
+2026-11-30 13:24:37 Prepared windows (dedup_volt_all, W=30, stride=6): train=(7192, 30, 10), val=(2396, 30, 10)
+2026-11-30 13:24:38 Prepared windows (dedup_volt_all, W=60, stride=12): train=(3592, 60, 10), val=(1196, 60, 10)
+2026-11-30 13:24:39 Prepared windows (no_wind_temp, W=12, stride=2): train=(21590, 12, 9), val=(7195, 12, 9)
+2026-11-30 13:24:39 Prepared windows (no_wind_temp, W=30, stride=6): train=(7192, 30, 9), val=(2396, 30, 9)
+2026-11-30 13:24:40 Prepared windows (no_wind_temp, W=60, stride=12): train=(3592, 60, 9), val=(1196, 60, 9)
+2026-11-30 13:24:40 Prepared windows (electrical_only, W=12, stride=2): train=(21590, 12, 8), val=(7195, 12, 8)
+2026-11-30 13:24:41 Prepared windows (electrical_only, W=30, stride=6): train=(7192, 30, 8), val=(2396, 30, 8)
+2026-11-30 13:24:41 Prepared windows (electrical_only, W=60, stride=12): train=(3592, 60, 8), val=(1196, 60, 8)
+2026-11-30 13:24:42 Prepared windows (physics, W=12, stride=2): train=(21590, 12, 26), val=(7195, 12, 26)
+2026-11-30 13:24:43 Prepared windows (physics, W=30, stride=6): train=(7192, 30, 26), val=(2396, 30, 26)
+2026-11-30 13:24:44 Prepared windows (physics, W=60, stride=12): train=(3592, 60, 26), val=(1196, 60, 26)
+2026-11-30 13:28:04 Completed seed-0 grid for method: EllipticEnvelope
+2026-11-30 13:30:14 Completed seed-0 grid for method: IsolationForest
+2026-11-30 13:33:41 Completed seed-0 grid for method: LocalOutlierFactor
+2026-11-30 13:34:59 Completed seed-0 grid for method: HBOS
+2026-11-30 13:37:26 Completed seed-0 grid for method: KNN
+2026-11-30 13:38:51 Completed seed-0 grid for method: KMeans
+2026-11-30 13:41:30 Completed seed-0 grid for method: PCA_Reconstruction
+2026-11-30 13:41:58 Completed seed-0 grid for method: Mahalanobis
+2026-11-30 13:42:12 Completed seed-0 grid for method: Random

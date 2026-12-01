@@ -1,0 +1,93 @@
+{
+  "dataset": "dataset2_fhc",
+  "protocol_S": {
+    "description": "Strict healthy-only selection. Never accesses test.csv or test labels in Phase 10 or Phase 11.",
+    "primary_criterion": {
+      "metric": "balanced_group_pr_auc_mean",
+      "formula": "0.5 * mean(PR-AUC over sensor_group) + 0.5 * mean(PR-AUC over physical_group), averaged over 10 synthetic seeds",
+      "sensor_group": ["dropout", "scale", "spike", "stuck", "noise"],
+      "physical_group": ["current_dip", "daytime_shading_tilt"],
+      "per_type_pr_auc_definition": "For each anomaly type t, evaluate point-level average_precision_score on (normal points + points of type t), excluding points of other anomaly types.",
+      "direction": "maximize",
+      "num_synthetic_seeds": 10,
+      "synthetic_seeds": [9001, 9002, 9003, 9004, 9005, 9006, 9007, 9008, 9009, 9010],
+      "aggregation": "Mean balanced_group_pr_auc across 10 synthetic seeds (report mean +/- SD). Threshold-free.",
+      "source": "Synthetic copies of the 5 healthy validation days with a priori anomaly recipes injected into electrical channels only."
+    },
+    "synthetic_generation_spec": {
+      "target_contamination_fraction": 0.055,
+      "note": "Proportions and segment durations defined a priori from physics and Bradl et al. Table 1 descriptions, never from test.csv.",
+      "anomaly_types": {
+        "dropout": {"proportion": 0.15, "segment_len_range": [10, 180], "channels_range": [1, 3], "value": 0.0},
+        "scale": {"proportion": 0.15, "segment_len_range": [10, 180], "channels_range": [1, 3], "factor_range": [0.5, 0.8]},
+        "spike": {"proportion": 0.15, "segment_len_range": [1, 3], "channels_range": [1, 3], "std_multiplier": 6.0},
+        "stuck": {"proportion": 0.15, "segment_len_range": [10, 180], "channels_range": [1, 3]},
+        "noise": {"proportion": 0.15, "segment_len_range": [10, 180], "channels_range": [1, 3], "std_multiplier": 0.5},
+        "current_dip": {"proportion": 0.10, "segment_len_range": [1, 15], "channels_range": [1, 4], "factor_range": [0.2, 0.6], "channel_scope": "current_only"},
+        "daytime_shading_tilt": {"proportion": 0.15, "segment_len_range": [100, 900], "channels_range": [1, 4], "factor_range": [0.5, 0.95], "channel_scope": "current_only", "daytime_only_solrad_gt": 20.0}
+      }
+    },
+    "tie_breakers": [
+      {
+        "order": 1,
+        "metric": "healthy_val_loss",
+        "direction": "minimize",
+        "note": "For reconstruction models, lower clean validation MSE; for non-reconstruction models, lower healthy validation score dispersion (IQR)."
+      },
+      {
+        "order": 2,
+        "metric": "model_complexity",
+        "direction": "minimize",
+        "note": "Prefer fewer trainable parameters or simpler hyperparameter setting."
+      },
+      {
+        "order": 3,
+        "metric": "config_index",
+        "direction": "minimize",
+        "note": "Deterministic fallback: earliest index in the predefined grid."
+      }
+    ],
+    "cross_fitted_decision_selection": {
+      "method": "leave_one_day_out_5fold_over_val_days",
+      "description": "For each of the 5 validation days, fit the candidate threshold rule on the 4 other healthy validation days, then evaluate F1 (on the held-out day's synthetic-anomaly copy), healthy_val_far (false-alarm rate), and healthy_val_fa_events_per_day (consecutive flagged points merged into one event). Note: at the 99th percentile on 2880 points/day, ~28.8 flagged points/day (FAR=0.01) is expected by construction. Average across all 5 folds and 10 synthetic seeds.",
+      "threshold_rules_candidate_set": [
+        "percentile_99",
+        "percentile_99_5",
+        "evt_pot_99",
+        "day_night_percentile_99"
+      ],
+      "score_types_candidate_set": [
+        "plain",
+        "featnorm_calibration"
+      ],
+      "smoothing_candidate_set": [
+        "none",
+        "moving_median_5"
+      ],
+      "selection_rule": "Maximize cross-fitted synthetic F1; tie-breaker: minimize cross-fitted healthy_val_fa_events_per_day (then healthy_val_far)."
+    }
+  },
+  "protocol_R": {
+    "label": "bounded replication",
+    "description": "Bounded replication of Bradl et al. selection rule (clearly labelled optimistic, test-tuned, bounded replication because the grid is smaller than Bradl's TimeEval grids).",
+    "optimistic_test_tuned": true,
+    "bounded_replication": true,
+    "primary_criterion": {
+      "metric": "test_point_pr_auc",
+      "direction": "maximize",
+      "source": "Evaluated in Phase 12 only on test.csv point-level labels over the exact same grid in configs/d2_search_spaces.json."
+    },
+    "tie_breakers": [
+      {
+        "order": 1,
+        "metric": "test_point_roc_auc",
+        "direction": "maximize"
+      },
+      {
+        "order": 2,
+        "metric": "config_index",
+        "direction": "minimize"
+      }
+    ]
+  }
+}

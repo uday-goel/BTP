@@ -1,0 +1,28 @@
+2026-12-01 14:20:33 === Phase 10 B1-B4 Re-evaluation (Validation Only) ===
+2026-12-01 14:22:54 Completed B1-B2 grid eval for fs=all_features, wl=12
+2026-12-01 14:23:30 Completed B1-B2 grid eval for fs=all_features, wl=30
+2026-12-01 14:23:57 Completed B1-B2 grid eval for fs=all_features, wl=60
+2026-12-01 14:26:17 Completed B1-B2 grid eval for fs=dedup_volt_all, wl=12
+2026-12-01 14:26:56 Completed B1-B2 grid eval for fs=dedup_volt_all, wl=30
+2026-12-01 14:27:23 Completed B1-B2 grid eval for fs=dedup_volt_all, wl=60
+2026-12-01 14:29:21 Completed B1-B2 grid eval for fs=no_wind_temp, wl=12
+2026-12-01 14:29:53 Completed B1-B2 grid eval for fs=no_wind_temp, wl=30
+2026-12-01 14:30:18 Completed B1-B2 grid eval for fs=no_wind_temp, wl=60
+2026-12-01 14:32:14 Completed B1-B2 grid eval for fs=electrical_only, wl=12
+2026-12-01 14:32:56 Completed B1-B2 grid eval for fs=electrical_only, wl=30
+2026-12-01 14:33:23 Completed B1-B2 grid eval for fs=electrical_only, wl=60
+2026-12-01 14:35:26 Completed B1-B2 grid eval for fs=physics, wl=12
+2026-12-01 14:36:09 Completed B1-B2 grid eval for fs=physics, wl=30
+2026-12-01 14:37:06 Completed B1-B2 grid eval for fs=physics, wl=60
+2026-12-01 14:37:15 B2 FROZEN EllipticEnvelope: fs=physics, wl=12, bal_PR-AUC=0.2411, FAR=0.0115, FA_events/day=2.00
+2026-12-01 14:37:30 B2 FROZEN IsolationForest: fs=physics, wl=60, bal_PR-AUC=0.1540, FAR=0.0154, FA_events/day=1.00
+2026-12-01 14:37:41 B2 FROZEN LocalOutlierFactor: fs=physics, wl=12, bal_PR-AUC=0.2707, FAR=0.0052, FA_events/day=2.00
+2026-12-01 14:37:44 B2 FROZEN HBOS: fs=physics, wl=12, bal_PR-AUC=0.2054, FAR=0.0106, FA_events/day=3.40
+2026-12-01 14:37:54 B2 FROZEN KNN: fs=physics, wl=12, bal_PR-AUC=0.3036, FAR=0.0110, FA_events/day=1.00
+2026-12-01 14:38:28 B2 FROZEN KMeans: fs=physics, wl=12, bal_PR-AUC=0.3007, FAR=0.0106, FA_events/day=1.00
+2026-12-01 14:38:30 B2 FROZEN PCA_Reconstruction: fs=electrical_only, wl=60, bal_PR-AUC=0.4788, FAR=0.0053, FA_events/day=1.80
+2026-12-01 14:38:32 B2 FROZEN Mahalanobis: fs=dedup_volt_all, wl=12, bal_PR-AUC=0.3065, FAR=0.0123, FA_events/day=1.60
+2026-12-01 14:38:40 B2 FROZEN Random: fs=all_features, wl=60, bal_PR-AUC=0.0150, FAR=0.0128, FA_events/day=1.64
+2026-12-01 14:42:35 B2 FROZEN DenseAE: fs=physics, wl=12, bal_PR-AUC=0.3868, FAR=0.0109, FA_events/day=7.28
+2026-12-01 14:44:20 B2 FROZEN DAE: fs=physics, wl=60, bal_PR-AUC=0.3910, FAR=0.0111, FA_events/day=3.96
+2026-12-01 14:44:20 B1-B4 update complete.

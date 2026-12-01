@@ -1,0 +1,223 @@
+{
+  "generated_at_utc": "2026-12-01T09:14:20.309914+00:00",
+  "git_commit": "none",
+  "python_version": "3.13.3",
+  "protocol": "Protocol S (validation-only, B2 balanced selection; test.csv untouched)",
+  "methods": {
+    "EllipticEnvelope": {
+      "method": "EllipticEnvelope",
+      "feature_set": "physics",
+      "window_length": 12,
+      "stride": 3,
+      "score_mapping": "window_mean",
+      "config_idx": 1,
+      "hyperparams": {
+        "support_fraction": 0.85,
+        "contamination": 0.01
+      },
+      "threshold_rule": "percentile_99",
+      "smoothing": "none",
+      "full_val_threshold_spec": {
+        "rule": "percentile_99",
+        "tau": -45015.90343258921
+      },
+      "config_hash": "9a26734dd5a3eee9"
+    },
+    "IsolationForest": {
+      "method": "IsolationForest",
+      "feature_set": "physics",
+      "window_length": 60,
+      "stride": 15,
+      "score_mapping": "window_mean",
+      "config_idx": 2,
+      "hyperparams": {
+        "n_estimators": 200,
+        "max_samples": 256
+      },
+      "threshold_rule": "evt_pot_99",
+      "smoothing": "none",
+      "full_val_threshold_spec": {
+        "rule": "evt_pot_99",
+        "tau": 0.1323526888259576
+      },
+      "config_hash": "00d4d1ef2c530900"
+    },
+    "LocalOutlierFactor": {
+      "method": "LocalOutlierFactor",
+      "feature_set": "physics",
+      "window_length": 12,
+      "stride": 3,
+      "score_mapping": "window_mean",
+      "config_idx": 1,
+      "hyperparams": {
+        "n_neighbors": 20,
+        "novelty": true
+      },
+      "threshold_rule": "percentile_99_5",
+      "smoothing": "none",
+      "full_val_threshold_spec": {
+        "rule": "percentile_99_5",
+        "tau": 1.0317476891893766
+      },
+      "config_hash": "5c0e8092334a009f"
+    },
+    "HBOS": {
+      "method": "HBOS",
+      "feature_set": "physics",
+      "window_length": 12,
+      "stride": 3,
+      "score_mapping": "window_mean",
+      "config_idx": 0,
+      "hyperparams": {
+        "n_bins": 10,
+        "alpha": 0.1
+      },
+      "threshold_rule": "day_night_percentile_99",
+      "smoothing": "none",
+      "full_val_threshold_spec": {
+        "rule": "day_night_percentile_99",
+        "tau_day": 147.91102306828745,
+        "tau_night": 28.076753674192766
+      },
+      "config_hash": "9875999f31d7e730"
+    },
+    "KNN": {
+      "method": "KNN",
+      "feature_set": "physics",
+      "window_length": 12,
+      "stride": 3,
+      "score_mapping": "window_mean",
+      "config_idx": 0,
+      "hyperparams": {
+        "n_neighbors": 5,
+        "metric": "euclidean"
+      },
+      "threshold_rule": "percentile_99",
+      "smoothing": "none",
+      "full_val_threshold_spec": {
+        "rule": "percentile_99",
+        "tau": 6.195317367380184
+      },
+      "config_hash": "9640fc5d3f1bfab7"
+    },
+    "KMeans": {
+      "method": "KMeans",
+      "feature_set": "physics",
+      "window_length": 12,
+      "stride": 3,
+      "score_mapping": "window_mean",
+      "config_idx": 3,
+      "hyperparams": {
+        "n_clusters": 40
+      },
+      "threshold_rule": "day_night_percentile_99",
+      "smoothing": "none",
+      "full_val_threshold_spec": {
+        "rule": "day_night_percentile_99",
+        "tau_day": 12.122669462162397,
+        "tau_night": 1.996803647080912
+      },
+      "config_hash": "794a7a817a850ad4"
+    },
+    "PCA_Reconstruction": {
+      "method": "PCA_Reconstruction",
+      "feature_set": "electrical_only",
+      "window_length": 60,
+      "stride": 15,
+      "score_mapping": "per_timestep_error",
+      "config_idx": 2,
+      "hyperparams": {
+        "n_components_ratio": 0.85
+      },
+      "threshold_rule": "percentile_99_5",
+      "smoothing": "moving_median_5",
+      "full_val_threshold_spec": {
+        "rule": "percentile_99_5",
+        "tau": 1.5762247850962507e-29
+      },
+      "config_hash": "7e6fb234644abb30"
+    },
+    "Mahalanobis": {
+      "method": "Mahalanobis",
+      "feature_set": "dedup_volt_all",
+      "window_length": 12,
+      "stride": 3,
+      "score_mapping": "window_mean",
+      "config_idx": 0,
+      "hyperparams": {
+        "ridge_rel": 1e-06
+      },
+      "threshold_rule": "percentile_99",
+      "smoothing": "none",
+      "full_val_threshold_spec": {
+        "rule": "percentile_99",
+        "tau": 90.40313397319942
+      },
+      "config_hash": "378974d2d920517f"
+    },
+    "Random": {
+      "method": "Random",
+      "feature_set": "all_features",
+      "window_length": 60,
+      "stride": 15,
+      "score_mapping": "window_mean",
+      "config_idx": 0,
+      "hyperparams": {
+        "distribution": "uniform_0_1"
+      },
+      "threshold_rule": "day_night_percentile_99",
+      "smoothing": "none",
+      "full_val_threshold_spec": {
+        "rule": "day_night_percentile_99",
+        "tau_day": 0.8146133401306406,
+        "tau_night": 0.8273266554968751
+      },
+      "config_hash": "e36125a19e05ad64"
+    },
+    "DenseAE": {
+      "method": "DenseAE",
+      "feature_set": "physics",
+      "window_length": 12,
+      "stride": 3,
+      "score_mapping": "per_timestep_error",
+      "config_idx": 0,
+      "hyperparams": {
+        "latent_dim": 4,
+        "learning_rate": 0.001,
+        "epochs": 50,
+        "batch_size": 64
+      },
+      "threshold_rule": "day_night_percentile_99",
+      "smoothing": "moving_median_5",
+      "full_val_threshold_spec": {
+        "rule": "day_night_percentile_99",
+        "tau_day": 3.715168351755122,
+        "tau_night": 0.06357200982550366
+      },
+      "config_hash": "6361ab673d1b68ed"
+    },
+    "DAE": {
+      "method": "DAE",
+      "feature_set": "physics",
+      "window_length": 60,
+      "stride": 15,
+      "score_mapping": "per_timestep_error",
+      "config_idx": 1,
+      "hyperparams": {
+        "latent_dim": 8,
+        "noise_std": 0.15,
+        "learning_rate": 0.001,
+        "epochs": 50,
+        "batch_size": 64
+      },
+      "threshold_rule": "day_night_percentile_99",
+      "smoothing": "moving_median_5",
+      "full_val_threshold_spec": {
+        "rule": "day_night_percentile_99",
+        "tau_day": 4.749906876403608,
+        "tau_night": 0.14410050893632342
+      },
+      "config_hash": "7f9d045ae1b23e00"
+    }
+  }
+}

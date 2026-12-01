@@ -1,0 +1,297 @@
+{
+  "dataset_name": "FHC Twin-Plant Photovoltaic Dataset (Dataset 2)",
+  "train_file": "D:\\Downloads\\BTP\\BTP_Work\\data\\raw\\dataset2_fhc\\train.csv",
+  "test_file": "D:\\Downloads\\BTP\\BTP_Work\\data\\raw\\dataset2_fhc\\test.csv",
+  "definitions": {
+    "shape": "[n_rows, n_cols] of the raw CSV as loaded by pd.read_csv, before any column is added or removed. The timestamp string column counts as one column.",
+    "daytime_pct": "Fraction (0-100) of rows in this anomaly class (from test.csv) where SolRad > 20 W/m2 (strict greater-than). Computed only from test.csv rows whose anomaly_class equals the class id.",
+    "daytime_gt0_pct": "Fraction (0-100) of rows in this anomaly class (from test.csv) where SolRad > 0 (strict greater-than). Same row subset as daytime_pct.",
+    "day_share_solrad_gt_20_pct": "Fraction (0-100) of ALL rows in that file (train or test, all classes) where SolRad > 20 W/m2 (strict greater-than).",
+    "contamination_pct": "100 * (number of rows where anomaly_class != 0) / (total rows in test.csv).",
+    "voltage_duplication_pct": "Fraction (0-100) of rows where the two voltage columns are identical using exact float equality (pandas ==). train_S1_equals_S2: S1_V == S2_V in train.csv. train_S3_equals_S4: S3_V == S4_V in train.csv. test_S1_equals_S2: S1_V == S2_V in test.csv. test_S3_equals_S4: S3_V == S4_V in test.csv.",
+    "segment": "A maximal contiguous run of rows with the same anomaly_class value in row order (run-length encoding on anomaly_class column of test.csv). length_samples is the number of rows in the segment; duration_min = length_samples * 0.5 (30 s per sample = 0.5 min per sample).",
+    "train_mean_test_normal_mean": "train_mean: mean of that electrical column over all 72000 rows of train.csv. test_normal_mean: mean over rows where anomaly_class == 0 in test.csv. abs_diff: absolute difference between the two means.",
+    "gap": "A row-to-row timestamp difference larger than 30 seconds (i.e., more than one normal 30 s sampling interval). gap_seconds is the actual jump in seconds."
+  },
+  "shapes": {
+    "train": [
+      72000,
+      14
+    ],
+    "test": [
+      72000,
+      14
+    ]
+  },
+  "timestamps": {
+    "sampling_interval_seconds": 30.0,
+    "train_first": "2025-06-17 00:00:25",
+    "train_last": "2025-07-15 23:59:55",
+    "test_first": "2025-06-17 00:00:25",
+    "test_last": "2025-07-15 23:59:55",
+    "timestamps_match_exactly": true
+  },
+  "gaps": {
+    "gap_count": 2,
+    "gap_details": [
+      {
+        "row_index": 20160,
+        "prev_timestamp": "2025-06-23 23:59:55",
+        "timestamp": "2025-06-27 00:00:25",
+        "gap_duration": "3 days 00:00:30",
+        "gap_seconds": 259230.0
+      },
+      {
+        "row_index": 51840,
+        "prev_timestamp": "2025-07-07 23:59:55",
+        "timestamp": "2025-07-09 00:00:25",
+        "gap_duration": "1 days 00:00:30",
+        "gap_seconds": 86430.0
+      }
+    ]
+  },
+  "class_summary": {
+    "total_samples": 72000,
+    "normal_samples": 68159,
+    "anomalous_samples": 3841,
+    "contamination_pct": 5.3347,
+    "classes": {
+      "0": {
+        "class_name": "Normal operation",
+        "total_rows": 68159,
+        "dataset_share_pct": 94.6653,
+        "num_segments": 31,
+        "total_duration_min": 34079.5,
+        "min_length_samples": 24,
+        "min_length_min": 12.0,
+        "median_length_samples": 1257.0,
+        "median_length_min": 628.5,
+        "max_length_samples": 8304,
+        "max_length_min": 4152.0
+      },
+      "1": {
+        "class_name": "Shadowing (A4 sheet)",
+        "total_rows": 565,
+        "dataset_share_pct": 0.7847,
+        "num_segments": 1,
+        "total_duration_min": 282.5,
+        "min_length_samples": 565,
+        "min_length_min": 282.5,
+        "median_length_samples": 565.0,
+        "median_length_min": 282.5,
+        "max_length_samples": 565,
+        "max_length_min": 282.5
+      },
+      "2": {
+        "class_name": "Shadowing (A5 sheet)",
+        "total_rows": 1033,
+        "dataset_share_pct": 1.4347,
+        "num_segments": 2,
+        "total_duration_min": 516.5,
+        "min_length_samples": 220,
+        "min_length_min": 110.0,
+        "median_length_samples": 516.5,
+        "median_length_min": 258.2,
+        "max_length_samples": 813,
+        "max_length_min": 406.5
+      },
+      "3": {
+        "class_name": "Tilt increase",
+        "total_rows": 659,
+        "dataset_share_pct": 0.9153,
+        "num_segments": 1,
+        "total_duration_min": 329.5,
+        "min_length_samples": 659,
+        "min_length_min": 329.5,
+        "median_length_samples": 659.0,
+        "median_length_min": 329.5,
+        "max_length_samples": 659,
+        "max_length_min": 329.5
+      },
+      "4": {
+        "class_name": "Current dips",
+        "total_rows": 18,
+        "dataset_share_pct": 0.025,
+        "num_segments": 4,
+        "total_duration_min": 9.0,
+        "min_length_samples": 1,
+        "min_length_min": 0.5,
+        "median_length_samples": 3.0,
+        "median_length_min": 1.5,
+        "max_length_samples": 11,
+        "max_length_min": 5.5
+      },
+      "5": {
+        "class_name": "Spikes",
+        "total_rows": 8,
+        "dataset_share_pct": 0.0111,
+        "num_segments": 8,
+        "total_duration_min": 4.0,
+        "min_length_samples": 1,
+        "min_length_min": 0.5,
+        "median_length_samples": 1.0,
+        "median_length_min": 0.5,
+        "max_length_samples": 1,
+        "max_length_min": 0.5
+      },
+      "6": {
+        "class_name": "Dropouts",
+        "total_rows": 352,
+        "dataset_share_pct": 0.4889,
+        "num_segments": 4,
+        "total_duration_min": 176.0,
+        "min_length_samples": 67,
+        "min_length_min": 33.5,
+        "median_length_samples": 77.5,
+        "median_length_min": 38.8,
+        "max_length_samples": 130,
+        "max_length_min": 65.0
+      },
+      "7": {
+        "class_name": "Scaling",
+        "total_rows": 567,
+        "dataset_share_pct": 0.7875,
+        "num_segments": 5,
+        "total_duration_min": 283.5,
+        "min_length_samples": 47,
+        "min_length_min": 23.5,
+        "median_length_samples": 144.0,
+        "median_length_min": 72.0,
+        "max_length_samples": 153,
+        "max_length_min": 76.5
+      },
+      "8": {
+        "class_name": "Noise",
+        "total_rows": 531,
+        "dataset_share_pct": 0.7375,
+        "num_segments": 5,
+        "total_duration_min": 265.5,
+        "min_length_samples": 73,
+        "min_length_min": 36.5,
+        "median_length_samples": 113.0,
+        "median_length_min": 56.5,
+        "max_length_samples": 136,
+        "max_length_min": 68.0
+      },
+      "9": {
+        "class_name": "Stuck sensor",
+        "total_rows": 108,
+        "dataset_share_pct": 0.15,
+        "num_segments": 1,
+        "total_duration_min": 54.0,
+        "min_length_samples": 108,
+        "min_length_min": 54.0,
+        "median_length_samples": 108.0,
+        "median_length_min": 54.0,
+        "max_length_samples": 108,
+        "max_length_min": 54.0
+      }
+    }
+  },
+  "voltage_duplication_pct": {
+    "train_S1_equals_S2": 100.0,
+    "train_S3_equals_S4": 100.0,
+    "test_S1_equals_S2": 98.82222222222222,
+    "test_S3_equals_S4": 99.15138888888889
+  },
+  "day_night_statistics": {
+    "train_day_share_solrad_gt_20_pct": 57.3,
+    "test_day_share_solrad_gt_20_pct": 57.3,
+    "per_class_daytime_share": {
+      "1": {
+        "class_name": "Shadowing (A4 sheet)",
+        "daytime_pct": 100.0,
+        "daytime_gt0_pct": 100.0
+      },
+      "2": {
+        "class_name": "Shadowing (A5 sheet)",
+        "daytime_pct": 88.38,
+        "daytime_gt0_pct": 100.0
+      },
+      "3": {
+        "class_name": "Tilt increase",
+        "daytime_pct": 100.0,
+        "daytime_gt0_pct": 100.0
+      },
+      "4": {
+        "class_name": "Current dips",
+        "daytime_pct": 100.0,
+        "daytime_gt0_pct": 100.0
+      },
+      "5": {
+        "class_name": "Spikes",
+        "daytime_pct": 50.0,
+        "daytime_gt0_pct": 62.5
+      },
+      "6": {
+        "class_name": "Dropouts",
+        "daytime_pct": 100.0,
+        "daytime_gt0_pct": 100.0
+      },
+      "7": {
+        "class_name": "Scaling",
+        "daytime_pct": 78.66,
+        "daytime_gt0_pct": 78.66
+      },
+      "8": {
+        "class_name": "Noise",
+        "daytime_pct": 49.53,
+        "daytime_gt0_pct": 58.19
+      },
+      "9": {
+        "class_name": "Stuck sensor",
+        "daytime_pct": 76.85,
+        "daytime_gt0_pct": 100.0
+      }
+    }
+  },
+  "reference_to_target_domain_shift": {
+    "S1_A": {
+      "train_mean": 2.9696,
+      "test_normal_mean": 2.84,
+      "abs_diff": 0.1296
+    },
+    "S1_V": {
+      "train_mean": 25.9316,
+      "test_normal_mean": 25.8813,
+      "abs_diff": 0.0503
+    },
+    "S2_A": {
+      "train_mean": 2.9639,
+      "test_normal_mean": 2.8318,
+      "abs_diff": 0.132
+    },
+    "S2_V": {
+      "train_mean": 25.9316,
+      "test_normal_mean": 25.8813,
+      "abs_diff": 0.0503
+    },
+    "S3_A": {
+      "train_mean": 2.9732,
+      "test_normal_mean": 2.8295,
+      "abs_diff": 0.1437
+    },
+    "S3_V": {
+      "train_mean": 25.9174,
+      "test_normal_mean": 25.874,
+      "abs_diff": 0.0434
+    },
+    "S4_A": {
+      "train_mean": 2.9545,
+      "test_normal_mean": 2.8016,
+      "abs_diff": 0.1528
+    },
+    "S4_V": {
+      "train_mean": 25.9174,
+      "test_normal_mean": 25.874,
+      "abs_diff": 0.0434
+    }
+  },
+  "leakage_checks": {
+    "test_labels_in_train": false,
+    "train_classes_present": [
+      0
+    ],
+    "train_has_zero_anomalies": true
+  }
+}

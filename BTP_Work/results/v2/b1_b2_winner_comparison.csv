@@ -1,0 +1,12 @@
+method,old_fs,old_wl,old_cfg,old_mapping,old_overall_pr_auc,b2_fs,b2_wl,b2_cfg,b2_mapping,b2_balanced_pr_auc,winner_changed
+EllipticEnvelope,physics,12,1,window_mean,0.6080611775392126,physics,12,1,window_mean,0.24113156242399575,False
+IsolationForest,physics,60,2,window_mean,0.4109205612983676,physics,60,2,window_mean,0.15383807566551264,False
+LocalOutlierFactor,physics,12,1,window_mean,0.7382500537950544,physics,12,1,window_mean,0.2707139641679508,False
+HBOS,physics,12,2,window_mean,0.5368301155873396,physics,12,0,window_mean,0.20538298685262726,True
+KNN,physics,12,0,window_mean,0.7323211581039766,physics,12,0,window_mean,0.30364728709335315,False
+KMeans,physics,12,3,window_mean,0.7234580883924572,physics,12,3,window_mean,0.30004024133192747,False
+PCA_Reconstruction,all_features,60,3,per_timestep_error,0.8636258434072961,electrical_only,60,2,per_timestep_error,0.47884369954986267,True
+Mahalanobis,physics,12,1,window_mean,0.7990548580537656,dedup_volt_all,12,0,window_mean,0.3064791103509739,True
+Random,all_features,60,0,window_mean,0.07036790245178166,all_features,60,0,window_mean,0.014792635004659072,False
+DenseAE,physics,12,0,per_timestep_error,0.7780534650568018,physics,12,0,per_timestep_error,0.3882924473178232,False
+DAE,physics,60,1,per_timestep_error,0.758377914988017,physics,60,1,per_timestep_error,0.3887567593595672,False

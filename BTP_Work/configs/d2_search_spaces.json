@@ -1,0 +1,181 @@
+{
+  "dataset": "dataset2_fhc",
+  "search_budget_rule": "Shared grid dimensions across ALL methods: 3 window lengths {12, 30, 60} (stride = max(1, round(window_length * 0.25)), i.e. 3, 8, 15) x 5 feature sets x at most 4 hyperparameter configs per tunable method (Mahalanobis has 2 ridge values; Random has 1). For Phase 11 deep models on CPU, two-stage budget is used: Stage 1 screens all 5 feature sets x 3 window lengths (15 runs) with the first/median config (epochs=25) to pick the best (feature_set, window_length), plus dedup_volt_all at that window length for B3(a); Stage 2 evaluates all 4 hyperparameter configs (epochs=50) on that (feature_set, window_length) and refits the winner across seeds 0-4. Reconstruction-based methods evaluate score_mapping in {window_mean, per_timestep_error}. Every method uses the exact same predefined grid under both Protocol S and Protocol R (bounded replication).",
+  "phase11_stage1_epochs": 25,
+  "max_configs_per_method": 4,
+  "window_lengths": [12, 30, 60],
+  "stride_fraction": 0.25,
+  "score_mapping_candidates": ["window_mean", "per_timestep_error"],
+  "seeds_d2": [0, 1, 2, 3, 4],
+  "seeds_d1": [0, 1, 2],
+  "synthetic_val_seeds": [9001, 9002, 9003, 9004, 9005, 9006, 9007, 9008, 9009, 9010],
+  "feature_sets": {
+    "all_features": ["S1_A", "S1_V", "S2_A", "S2_V", "S3_A", "S3_V", "S4_A", "S4_V", "SolRad", "T_o", "W_Dir", "W_Speed"],
+    "dedup_volt_all": ["S1_A", "S1_V", "S2_A", "S3_A", "S3_V", "S4_A", "SolRad", "T_o", "W_Dir", "W_Speed"],
+    "no_wind_temp": ["S1_A", "S1_V", "S2_A", "S2_V", "S3_A", "S3_V", "S4_A", "S4_V", "SolRad"],
+    "electrical_only": ["S1_A", "S1_V", "S2_A", "S2_V", "S3_A", "S3_V", "S4_A", "S4_V"],
+    "physics": [
+      "P1", "P2", "P3", "P4",
+      "P_norm_1", "P_norm_2", "P_norm_3", "P_norm_4",
+      "dI_1", "dI_2", "dI_3", "dI_4",
+      "dV_12", "dV_34"
+    ]
+  },
+  "physics_feature_definitions": {
+    "description": "14 label-free physics-informed features computed pointwise from raw electrical and irradiance channels prior to train-only StandardScaler.",
+    "P_k": "S{k}_A * S{k}_V for k in {1, 2, 3, 4} (per-string instantaneous power).",
+    "P_norm_k": "P_k / max(SolRad, 20.0) for k in {1, 2, 3, 4} (irradiance-normalised power; denominator clamped at 20.0 W/m2 to avoid division by zero near SolRad=0).",
+    "dI_k": "S{k}_A - mean(S{j}_A for j != k) for k in {1, 2, 3, 4} (cross-string current deviation).",
+    "dV_12": "S1_V - S2_V (voltage-pair 1-2 consistency).",
+    "dV_34": "S3_V - S4_V (voltage-pair 3-4 consistency)."
+  },
+  "classical_methods": {
+    "EllipticEnvelope": {
+      "num_configs": 4,
+      "reconstruction_based": false,
+      "covariance_handling": "mcd_with_collinearity_tolerance_or_dedup_volt_all",
+      "grid": {
+        "support_fraction": [0.7, 0.85, 0.95, 1.0],
+        "contamination": [0.01]
+      }
+    },
+    "IsolationForest": {
+      "num_configs": 4,
+      "reconstruction_based": false,
+      "grid": {
+        "n_estimators": [100, 200],
+        "max_samples": [256, "auto"]
+      }
+    },
+    "LocalOutlierFactor": {
+      "num_configs": 4,
+      "reconstruction_based": false,
+      "grid": {
+        "n_neighbors": [10, 20, 35, 50],
+        "novelty": [true]
+      }
+    },
+    "HBOS": {
+      "num_configs": 4,
+      "reconstruction_based": false,
+      "grid": {
+        "n_bins": [10, 20, 35, 50],
+        "alpha": [0.1]
+      }
+    },
+    "KNN": {
+      "num_configs": 4,
+      "reconstruction_based": false,
+      "grid": {
+        "n_neighbors": [5, 10, 20, 40],
+        "metric": ["euclidean"]
+      }
+    },
+    "KMeans": {
+      "num_configs": 4,
+      "reconstruction_based": false,
+      "grid": {
+        "n_clusters": [5, 10, 20, 40]
+      }
+    },
+    "PCA_Reconstruction": {
+      "num_configs": 4,
+      "reconstruction_based": true,
+      "covariance_handling": "svd_full_rank_truncation_with_variance_floor",
+      "grid": {
+        "n_components_ratio": [0.5, 0.7, 0.85, 0.95]
+      }
+    },
+    "Mahalanobis": {
+      "num_configs": 2,
+      "reconstruction_based": false,
+      "covariance_handling": "relative_trace_ridge_plus_pinv",
+      "grid": {
+        "ridge_rel": [1e-6, 1e-4]
+      }
+    },
+    "Random": {
+      "num_configs": 1,
+      "reconstruction_based": false,
+      "grid": {
+        "distribution": ["uniform_0_1"]
+      }
+    }
+  },
+  "deep_methods": {
+    "DenseAE": {
+      "num_configs": 4,
+      "reconstruction_based": true,
+      "grid": {
+        "latent_dim": [4, 8, 16, 32],
+        "learning_rate": [0.001],
+        "epochs": [50],
+        "batch_size": [64]
+      }
+    },
+    "DAE": {
+      "num_configs": 4,
+      "reconstruction_based": true,
+      "grid": {
+        "latent_dim": [8, 16],
+        "noise_std": [0.05, 0.15],
+        "learning_rate": [0.001],
+        "epochs": [50],
+        "batch_size": [64]
+      }
+    },
+    "LSTM_AE": {
+      "num_configs": 4,
+      "reconstruction_based": true,
+      "grid": {
+        "hidden_dim": [16, 32, 64, 96],
+        "learning_rate": [0.001],
+        "epochs": [50],
+        "batch_size": [64]
+      }
+    },
+    "TCN_BiLSTM_AE": {
+      "num_configs": 4,
+      "reconstruction_based": true,
+      "grid": {
+        "tcn_filters": [[16, 16, 32], [32, 32, 64]],
+        "bilstm_units": [32, 64],
+        "learning_rate": [0.001],
+        "epochs": [50],
+        "batch_size": [64]
+      }
+    },
+    "VAE": {
+      "num_configs": 4,
+      "reconstruction_based": true,
+      "grid": {
+        "latent_dim": [4, 8],
+        "kl_weight": [0.01, 0.1],
+        "learning_rate": [0.001],
+        "epochs": [50],
+        "batch_size": [64]
+      }
+    },
+    "Transformer_AE": {
+      "num_configs": 4,
+      "reconstruction_based": true,
+      "grid": {
+        "d_model": [16, 32],
+        "num_heads": [2, 4],
+        "learning_rate": [0.001],
+        "epochs": [50],
+        "batch_size": [64]
+      }
+    },
+    "WeatherConditioned": {
+      "num_configs": 4,
+      "reconstruction_based": true,
+      "grid": {
+        "hidden_units": [[32, 16], [64, 32], [128, 64], [64, 64, 32]],
+        "learning_rate": [0.001],
+        "epochs": [50],
+        "batch_size": [64]
+      }
+    }
+  }
+}

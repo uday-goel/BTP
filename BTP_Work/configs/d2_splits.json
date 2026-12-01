@@ -1,0 +1,94 @@
+{
+  "dataset": "dataset2_fhc",
+  "sampling_interval_seconds": 30.0,
+  "max_gap_seconds": 30.0,
+  "gap_isolation_rule": "Windows are extracted independently within each split's contiguous timestamp segments (where adjacent rows differ by <= 30 s and belong to the same split). Therefore, no window can cross a timestamp gap or a split boundary, and train/calibration/val share zero raw samples.",
+  "total_days": 25,
+  "rows_per_day": 2880,
+  "known_timestamp_gaps": [
+    {
+      "after_day": "2025-06-23",
+      "before_day": "2025-06-27",
+      "gap_days": 3,
+      "gap_seconds": 259230.0
+    },
+    {
+      "after_day": "2025-07-07",
+      "before_day": "2025-07-09",
+      "gap_days": 1,
+      "gap_seconds": 86430.0
+    }
+  ],
+  "splits": {
+    "chronological": {
+      "description": "Primary Protocol S split: chronological 60% / 20% / 20% by whole days (15 / 5 / 5 days).",
+      "train_days": [
+        "2025-06-17",
+        "2025-06-18",
+        "2025-06-19",
+        "2025-06-20",
+        "2025-06-21",
+        "2025-06-22",
+        "2025-06-23",
+        "2025-06-27",
+        "2025-06-28",
+        "2025-06-29",
+        "2025-06-30",
+        "2025-07-01",
+        "2025-07-02",
+        "2025-07-03",
+        "2025-07-04"
+      ],
+      "calibration_days": [
+        "2025-07-05",
+        "2025-07-06",
+        "2025-07-07",
+        "2025-07-09",
+        "2025-07-10"
+      ],
+      "val_days": [
+        "2025-07-11",
+        "2025-07-12",
+        "2025-07-13",
+        "2025-07-14",
+        "2025-07-15"
+      ],
+      "gap_windows_between_splits": "enforced_by_per_split_segmentation"
+    },
+    "blocked_by_day": {
+      "description": "Alternative blocked-by-day split (interleaved 5-day cycles: 3 train, 1 cal, 1 val) to check robustness across June/July weather drift.",
+      "train_days": [
+        "2025-06-17",
+        "2025-06-18",
+        "2025-06-19",
+        "2025-06-22",
+        "2025-06-23",
+        "2025-06-27",
+        "2025-06-30",
+        "2025-07-01",
+        "2025-07-02",
+        "2025-07-05",
+        "2025-07-06",
+        "2025-07-07",
+        "2025-07-11",
+        "2025-07-12",
+        "2025-07-13"
+      ],
+      "calibration_days": [
+        "2025-06-20",
+        "2025-06-28",
+        "2025-07-03",
+        "2025-07-09",
+        "2025-07-14"
+      ],
+      "val_days": [
+        "2025-06-21",
+        "2025-06-29",
+        "2025-07-04",
+        "2025-07-10",
+        "2025-07-15"
+      ],
+      "gap_windows_between_splits": "enforced_by_per_split_segmentation"
+    }
+  }
+}
